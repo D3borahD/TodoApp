@@ -29,11 +29,10 @@ import {IButton} from '../../ui/components/button/button.interface';
 import {ProjectDialogService} from '../../core/services/project-dialog.service';
 
 import {MatSelect} from '@angular/material/select';
-import {form, FormField, FormRoot, submit} from '@angular/forms/signals';
+import {form, FormField, FormRoot} from '@angular/forms/signals';
 import {IProjectType} from '../../core/models/projectType.model';
 import {TypeService} from '../../core/services/type.service';
 import {SearchParametersForm} from '../../core/models/searchParametersForm';
-import {firstValueFrom} from 'rxjs';
 
 registerLocaleData(localeFr);
 
@@ -76,16 +75,12 @@ export class ProjectsComponent {
   private readonly projectService: ProjectService = inject(ProjectService);
   private readonly projectTypeService: TypeService = inject(TypeService);
 
-
-
   protected readonly statusColors = STATUS_COLOR_MAP;
 
   readonly projectList: Signal<IProject[]> = this.projectService.projects;
 
   // bonne pratique : ninja warrior
  // protected projectType: Signal<IProjectType[]> = toSignal(inject(TypeService).getAllTypes$());
-
-
   protected readonly status: Signal<StatusKey[]> = toSignal(this.referentialService.getStatus$(), { initialValue: [] });
   protected projectType: Signal<IProjectType[]> = toSignal(this.projectTypeService.getAllTypes$(), { initialValue: [] });
 
@@ -128,7 +123,6 @@ export class ProjectsComponent {
 
   protected readonly searchFormModel = signal<SearchParametersForm>(this.searchFormValue())
 
-
   protected readonly selectProjectTypeFormField = form(this.searchFormModel,
     {
       submission: {
@@ -142,13 +136,9 @@ export class ProjectsComponent {
       }
     });
 
-
-
   constructor() {
     // Déclenche le chargement initial; le signal se met à jour via le service
     this.projectService.getAllProjects$().subscribe();
-
   }
-
 
 }
