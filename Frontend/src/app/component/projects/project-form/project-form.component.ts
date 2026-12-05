@@ -84,6 +84,7 @@ export class ProjectFormComponent {
     (path) => {
       required(path.label, {message: 'Label is required'});
       required(path.status, {message: 'Status is required'});
+      required(path.projectTypeId, {message: 'Status is required'});
     },
     {
       submission: {

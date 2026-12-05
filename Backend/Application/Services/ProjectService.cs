@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace Application.Services;
 
 public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<ProjectDao> baseRepository, 
-    IProjectRepository projectRepository, IStepRepository stepRepository)
+    IProjectRepository projectRepository, IStepRepository stepRepository, IBaseRepository<ProjectTypeDao> projectTypeRepository)
     :  IProjectService
 {
     public async Task<List<ProjectResponseDto>> GetAllAsync(ProjectQueryDto projectQueryDto)
@@ -70,6 +70,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
     {
         logger.LogInformation("Creating new Project");
         
+        var projectType = await projectTypeRepository.GetByIdAsync(projectDto.ProjectTypeId);
 
         
         ProjectDao newProjectDao = new ProjectDao()
@@ -80,6 +81,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             Description = projectDto.Description,
             Status = projectDto.Status,
             ProjectTypeId = projectDto.ProjectTypeId,
+            ProjectType = projectType
         };
         
         var createdProject = await baseRepository.CreateAsync(newProjectDao);
@@ -99,12 +101,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             EndDate = createdProject.EndDate,
             Description = createdProject.Description,
             Status = createdProject.Status,
-            ProjectType = new ProjectTypeDto
-            {
-                Id = createdProject.ProjectType!.Id,
-                Label = createdProject.ProjectType.Label,
-                ProjectTypeColor = createdProject.ProjectType.ProjectTypeColor
-            }
+            ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(createdProject.ProjectType)
         };
     }
 
