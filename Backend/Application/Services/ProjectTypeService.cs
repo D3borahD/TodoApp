@@ -22,7 +22,8 @@ public class ProjectTypeService(ILogger<ProjectTypeService> logger, IBaseReposit
         return projects.Select(p => new ProjectTypeDto
         {
             Id = p.Id,
-            Label = p.Label
+            Label = p.Label,
+            ProjectTypeColor = p.ProjectTypeColor
         }).ToList();
     }
     
@@ -43,6 +44,7 @@ public class ProjectTypeService(ILogger<ProjectTypeService> logger, IBaseReposit
         {
             Id = projectsDao.Id,
             Label = projectsDao.Label,
+            ProjectTypeColor =  projectsDao.ProjectTypeColor
         };
     }
 
@@ -73,7 +75,8 @@ public class ProjectTypeService(ILogger<ProjectTypeService> logger, IBaseReposit
             return null;
         }
         
-        projectDao.Label = projectTypeDto.Label.ToLower();
+        projectDao.Label = projectTypeDto.Label.ToLowerInvariant();
+        projectDao.ProjectTypeColor = projectTypeDto.ProjectTypeColor;
         
         var updatedProject = await projectTypeRepository.UpdateAsync(projectDao);
         
@@ -81,6 +84,7 @@ public class ProjectTypeService(ILogger<ProjectTypeService> logger, IBaseReposit
         {
             Id = updatedProject!.Id,
             Label = updatedProject.Label,
+            ProjectTypeColor =  updatedProject.ProjectTypeColor
         };
     }
 

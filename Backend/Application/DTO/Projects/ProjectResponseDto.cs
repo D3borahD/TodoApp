@@ -12,5 +12,5 @@ public class ProjectResponseDto
     public List<StepResponseDto> StepList { get; set; } = new List<StepResponseDto>();
     public required Status Status  { get; set; } 
     
-    public string? ProjectTypeLabel { get; set; } 
+    public required ProjectTypeDto ProjectType { get; set; } = new ProjectTypeDto(){Label = ""};
 }

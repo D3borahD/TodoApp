@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace Application.Services;
 
 public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<ProjectDao> baseRepository, 
-    IProjectRepository projectRepository, IStepRepository stepRepository, IBaseRepository<ProjectTypeDao> projectTypeRepository)
+    IProjectRepository projectRepository, IStepRepository stepRepository)
     :  IProjectService
 {
     public async Task<List<ProjectResponseDto>> GetAllAsync(ProjectQueryDto projectQueryDto)
@@ -19,13 +19,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             logger.LogInformation("No Projects found");
             return new List<ProjectResponseDto>();
         }
-
-        var projectTypeLabelsById = new Dictionary<int, string>();
-        foreach (var projectTypeId in projects.Select(p => p.ProjectTypeId).Distinct())
-        {
-            projectTypeLabelsById[projectTypeId] = await GetProjectTypesAsync(projectTypeId);
-        }
-
+        
         var project= projects.Select(p => new ProjectResponseDto
             {
                 Id = p.Id,
@@ -35,18 +29,16 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
                 EndDate = p.EndDate,
                 Status = p.Status,
                 StepList = p.StepList.Select(ProjectMappingExtension.MapToStepDto).ToList(),
-                ProjectTypeLabel = p.ProjectType.Label
+                ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(p.ProjectType)
+                       
             })
             .ToList();
-        
         
         logger.LogInformation(
             "Service received {Count} projects for Status={Status}, Label={Label}",
             projects.Count, projectQueryDto.Status, projectQueryDto.Label);
         return project;
     }
-
-  
     
 
     public async Task<ProjectResponseDto?> GetByIdAsync(int id)
@@ -69,7 +61,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             Status = projectsDao.Status,
             StartDate = projectsDao.StartDate,
             Description = projectsDao.Description,
-            //ProjectTypes = GetAllProjectTypes(projectsDao),
+            ProjectType =  ProjectTypeMappingExtension.MapToProjectTypesDto(projectsDao.ProjectType),
             StepList = stepList.Select(ProjectMappingExtension.MapToStepDto).ToList(),
         };
     }
@@ -78,17 +70,26 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
     {
         logger.LogInformation("Creating new Project");
         
+
+        
         ProjectDao newProjectDao = new ProjectDao()
         {
-            Label = projectDto.Label.ToLower(),
+            Label = projectDto.Label.ToLowerInvariant(),
             StartDate = projectDto.StartDate,
             EndDate = projectDto.EndDate,
             Description = projectDto.Description,
             Status = projectDto.Status,
-            ProjectType = new ProjectTypeDao(){Label = ""}
+            ProjectTypeId = projectDto.ProjectTypeId,
         };
         
         var createdProject = await baseRepository.CreateAsync(newProjectDao);
+        
+        if (createdProject.ProjectType == null)
+        {
+            throw new ArgumentException(
+                $"Project type {projectDto.ProjectTypeId} does not exist.",
+                nameof(projectDto));
+        }
 
         return new ProjectResponseDto()
         {
@@ -98,6 +99,12 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             EndDate = createdProject.EndDate,
             Description = createdProject.Description,
             Status = createdProject.Status,
+            ProjectType = new ProjectTypeDto
+            {
+                Id = createdProject.ProjectType!.Id,
+                Label = createdProject.ProjectType.Label,
+                ProjectTypeColor = createdProject.ProjectType.ProjectTypeColor
+            }
         };
     }
 
@@ -110,11 +117,11 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             return null;
         }
         
-        projectDao.Label = projectDto.Label.ToLower();
+        projectDao.Label = projectDto.Label.ToLowerInvariant();
         
         var updatedProject = await baseRepository.UpdateAsync(projectDao);
         
-        return new ProjectResponseDto()
+        return new ProjectResponseDto
         {
             Id = updatedProject!.Id,
             Label = updatedProject.Label,
@@ -122,9 +129,13 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             Status = updatedProject.Status,
             EndDate = updatedProject.EndDate,
             Description = updatedProject.Description,
+            ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(updatedProject.ProjectType)
         };
     }
 
+
+    
+    
     public async Task<bool> DeleteAsync(int id)
     {
         var projectDao = await baseRepository.GetByIdAsync(id);
@@ -140,9 +151,5 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
     }
     
     
-    private async Task<string> GetProjectTypesAsync(int projectTypeId)
-    {
-        var projectType = await projectTypeRepository.GetByIdAsync(projectTypeId);
-        return projectType!.Label;
-    }
+    
 }

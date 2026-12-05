@@ -10,4 +10,5 @@ public class ProjectRequestDto
     public DateTime StartDate { get; set; }
     public DateTime? EndDate { get; set; }
     public required Status Status  { get; set; } 
+    public required int ProjectTypeId { get; set; }
 }

@@ -18,13 +18,4 @@ public static class ProjectMappingExtension
             Duration = stepDao.Duration,
         };
     }
-    
-    /*public static ProjectTypesDto MapToProjectTypesDto(TypeDao typeDao)
-    {
-        return new ProjectTypesDto()
-        {
-            Id = typeDao.Id,
-            Label = typeDao.Label,
-        };
-    }*/
 }
