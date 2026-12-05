@@ -4,7 +4,8 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable, tap} from 'rxjs';
 import {ProjectForm} from '../models/projectForm';
 import {APP_CONFIG} from '../../app.config';
-import {ISearchParameters} from '../models/search-parameters';
+import {SearchParametersForm} from '../models/searchParametersForm';
+
 
 
 @Injectable({
@@ -23,7 +24,7 @@ export class ProjectService {
   public readonly projects : Signal<IProject[]> = this.projectsSignal.asReadonly()
   public readonly project : Signal<IProject | null> = this.projectSignal.asReadonly()
 
-  public getAllProjects$(searchParameters?: ISearchParameters): Observable<IProject[]> {
+  public getAllProjects$(searchParameters?: SearchParametersForm): Observable<IProject[]> {
     const params = this.buildHttpParams(searchParameters);
 
     return this.http.get<IProject[]>(this.baseUrl, {params: params}).pipe(
@@ -57,7 +58,7 @@ export class ProjectService {
     );
   }
 
-  private buildHttpParams(searchParameters?: ISearchParameters): HttpParams {
+  private buildHttpParams(searchParameters?: SearchParametersForm): HttpParams {
     const queryParams: Record<string, string | number> = {};
 
     if (searchParameters?.label) {

@@ -36,6 +36,7 @@
 .container-header-search{
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .card{
@@ -65,4 +66,27 @@
 button {
   background-color: transparent;
   border: none;
+}
+
+mat-select,
+mat-label {
+  color: colors.$text-light;
+}
+
+mat-form-field {
+  margin-right: 16px;
+  flex-direction: row;
+  font-family: var(--font-body), sans-serif;
+}
+
+form{
+  align-items: center;
+}
+
+
+mat-card-subtitle{
+  font-family: var(--font-body), sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+  margin-top: 0.5em;
 }

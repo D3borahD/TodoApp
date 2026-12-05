@@ -1,6 +1,7 @@
 import {IStep} from './step.model';
 import {StatusKey} from './status.model';
 import {IProject} from './project.model';
+import {IProjectType} from './projectType.model';
 
 export interface ProjectForm {
   label: string
@@ -9,7 +10,7 @@ export interface ProjectForm {
   startDate: Date;
   endDate?: Date;
   status: StatusKey;
-  projectTypeLabel: string;
+  projectTypeId: number;
 }
 
 export type ProjectDialogData =

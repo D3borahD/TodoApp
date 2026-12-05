@@ -20,12 +20,15 @@
         <input matInput [formField]="projectModelForm.description">
       </mat-form-field>
 
-      <p>Date de début</p>
+      <p>Type</p>
       <mat-form-field class="custom-field" appearance="outline">
-        <input matInput [formField]="projectModelForm.startDate" [matDatepicker]="picker">
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
+        <mat-select class="white" [formField]="projectModelForm.projectTypeId">
+          @for (s of projectTypes(); track s.id) {
+            <mat-option [value]="s.id">{{ s.label }}</mat-option>
+          }
+        </mat-select>
       </mat-form-field>
+
 
       <p>Status</p>
       <mat-form-field class="custom-field" appearance="outline">
@@ -35,6 +38,17 @@
           }
         </mat-select>
       </mat-form-field>
+
+      <p>Date de début</p>
+      <mat-form-field class="custom-field" appearance="outline">
+        <input matInput [formField]="projectModelForm.startDate" [matDatepicker]="picker">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+
+
+
 
     </div>
 

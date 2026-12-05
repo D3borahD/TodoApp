@@ -1,4 +1,4 @@
-import {Component, inject, Signal, signal, ChangeDetectionStrategy} from '@angular/core';
+import {Component, inject, Signal, signal, ChangeDetectionStrategy, linkedSignal} from '@angular/core';
 import {TitleCasePipe} from '@angular/common';
 import {MatFormField, MatInput, MatInputModule} from '@angular/material/input';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -23,6 +23,8 @@ import {firstValueFrom, Observable} from 'rxjs';
 import {IProject} from '../../../core/models/project.model';
 import {ProjectForm} from '../../../core/models/projectForm';
 import {Router} from '@angular/router';
+import {ProjectTypeService} from '../../../core/services/project-type.service';
+import {IProjectType} from '../../../core/models/projectType.model';
 
 @Component({
   selector: 'app-dialog-form',
@@ -56,12 +58,21 @@ export class ProjectFormComponent {
   private dialogRef: MatDialogRef<ProjectFormComponent, IProject> = inject(MatDialogRef<ProjectFormComponent>);
   private referentialService: ReferentialService = inject(ReferentialService);
   private projectService: ProjectService = inject(ProjectService);
+  private projectTypeService: ProjectTypeService = inject(ProjectTypeService);
   private router = inject(Router);
   private data = inject(MAT_DIALOG_DATA);
-  protected dataMode = this.data.mode;
 
+  protected dataMode = this.data.mode;
   protected readonly title = this.dataMode === 'edit' ? 'Edit project' : 'New project';
+
   protected status: Signal<StatusKey[]> = toSignal(this.referentialService.getStatus$(), { initialValue: [] });
+  protected projectTypes: Signal<IProjectType[]> = toSignal(this.projectTypeService.getAllProjectsTypes$(), { initialValue: [] });
+  protected projectType= signal(this.projectTypes()[0]) ;
+  protected readonly selectedProjectType = {
+    id: 0,
+    label: '',
+    ProjectTypeColor: ''
+};
 
   protected readonly projectModel = signal<ProjectForm>(
     this.dataMode === 'edit'
@@ -78,7 +89,7 @@ export class ProjectFormComponent {
       submission: {
         action: async (field) => {
          const savedProject = await firstValueFrom(this.saveProject$(field().value()));
-          this.router.navigate(['/projectDetail', savedProject.id]);
+          await this.router.navigate(['/projectDetail', savedProject.id]);
           this.dialogRef.close(savedProject);
         },
         onInvalid: (field) => {
@@ -100,7 +111,8 @@ export class ProjectFormComponent {
       startDate: new Date(),
       endDate : new Date(),
       status: ProjectFormComponent.DEFAULT_STATUS,
-      projectTypeLabel: '',
+      projectTypeId: this.selectedProjectType.id,
+
     };
   }
 
@@ -112,7 +124,7 @@ export class ProjectFormComponent {
       startDate: project.startDate,
       endDate: project.endDate,
       status: project.status,
-      projectTypeLabel: '',
+      projectTypeId: project.projectType.id,
     }
   }
 }
