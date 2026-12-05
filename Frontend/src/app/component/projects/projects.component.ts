@@ -96,8 +96,16 @@ export class ProjectsComponent {
     }
   }
 
+  getAllProjects = signal<IButton>(
+    {
+      label: '',
+      icon: 'refresh',
+      action: () => this.projectService.getAllProjects$().subscribe(),
+      isDisabled: false
+    }
+  )
 
-  button= signal<IButton>(
+  addProject= signal<IButton>(
     {
       label: 'Add project',
       icon: 'add',
@@ -123,8 +131,6 @@ export class ProjectsComponent {
 
   protected readonly selectProjectTypeFormField = form(this.searchFormModel,
     {
-
-
       submission: {
         action: async (field) => {
           console.log('searchFormValue', field().value());

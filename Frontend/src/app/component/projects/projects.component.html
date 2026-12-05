@@ -3,7 +3,7 @@
     <h2>Mes projets</h2>
     <p>{{projectList().length }} projets </p>
     <div class="container-header-search d-flex">
-
+    <div class="d-flex">
       <form class="d-flex" [formRoot]="selectProjectTypeFormField">
         <mat-form-field class="custom-field" appearance="outline">
           <mat-label>Status</mat-label>
@@ -29,9 +29,15 @@
         </mat-form-field>
         <button class="form" [disabled]="!selectProjectTypeFormField().valid" type="submit">Search</button>
       </form>
-      <app-button [button]="button()" />
+      <app-button class="ml-16"  [button]="getAllProjects()" />
+    </div>
+
+
+      <app-button [button]="addProject()" />
     </div>
   </div>
+
+
 
   <div class="container-body">
     @for (project of projectList() ; track project.id) {
