@@ -130,3 +130,15 @@ mat-card {
 .ml-16{
   margin-left: 16px;
 }
+
+.mat-mdc-select-arrow svg {
+  color: colors.$text-light !important;
+}
+
+ul{
+  padding: 0;
+}
+
+li{
+  list-style: none;
+}

@@ -1,4 +1,8 @@
 <button (click)="onClick()">
-  <mat-icon>{{ button().icon }}</mat-icon>
-  {{ button().label | uppercase }}
+  @if (icon(); as iconName) {
+    <mat-icon>{{ iconName }}</mat-icon>
+  }
+  @if (label()) {
+    <span>{{ label() | uppercase }}</span>
+  }
 </button>

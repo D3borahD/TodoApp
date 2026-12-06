@@ -1,4 +1,4 @@
-import {Component, inject, Signal, signal, ChangeDetectionStrategy, linkedSignal} from '@angular/core';
+import {Component, inject, Signal, signal, ChangeDetectionStrategy, effect} from '@angular/core';
 import {TitleCasePipe} from '@angular/common';
 import {MatFormField, MatInput, MatInputModule} from '@angular/material/input';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -67,12 +67,16 @@ export class ProjectFormComponent {
 
   protected status: Signal<StatusKey[]> = toSignal(this.referentialService.getStatus$(), { initialValue: [] });
   protected projectTypes: Signal<IProjectType[]> = toSignal(this.projectTypeService.getAllProjectsTypes$(), { initialValue: [] });
-  protected projectType= signal(this.projectTypes()[0]) ;
-  protected readonly selectedProjectType = {
-    id: 0,
-    label: '',
-    ProjectTypeColor: ''
-};
+
+  constructor() {
+    effect(() => {
+      const firstProjectType = this.projectTypes()[0];
+
+      if (firstProjectType && !this.projectModel().projectTypeId) {
+        this.projectModel.update(model => ({ ...model, projectTypeId: firstProjectType.id }));
+      }
+    });
+  }
 
   protected readonly projectModel = signal<ProjectForm>(
     this.dataMode === 'edit'
@@ -84,7 +88,7 @@ export class ProjectFormComponent {
     (path) => {
       required(path.label, {message: 'Label is required'});
       required(path.status, {message: 'Status is required'});
-      required(path.projectTypeId, {message: 'Status is required'});
+      required(path.projectTypeId, {message: 'Type is required'});
     },
     {
       submission: {
@@ -112,8 +116,7 @@ export class ProjectFormComponent {
       startDate: new Date(),
       endDate : new Date(),
       status: ProjectFormComponent.DEFAULT_STATUS,
-      projectTypeId: this.selectedProjectType.id,
-
+      projectTypeId: 0,
     };
   }
 

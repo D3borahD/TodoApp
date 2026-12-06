@@ -1,7 +1,6 @@
 import {IStep} from './step.model';
 import {StatusKey} from './status.model';
 import {IProject} from './project.model';
-import {IProjectType} from './projectType.model';
 
 export interface ProjectForm {
   label: string

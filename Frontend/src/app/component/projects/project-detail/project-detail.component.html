@@ -1,51 +1,56 @@
+<div class="container">
+
+
 @if (project(); as project) {
 
-
-  <p>project : {{ project.label }}</p>
+  <p>Project : {{ project.label }}</p>
 
 
   <div class="card">
     <div class="card-header">
       <div>
-        @for (p of projectTypes(); track p.id){
-          <app-chips [label]="p.label"></app-chips>
-        }
-
+        <app-chips [label]="project.projectType.label"></app-chips>
         <app-chips [label]="project.status" [color]="statusColors[project.status]"></app-chips>
       </div>
-      <button (click)="updateProject$(project)">Modifier</button>
+      <app-button icon="edit" (clicked)="updateProject$(project)"></app-button>
     </div>
 
     <div class="content">
-      <h1>{{ project.label | titlecase}}</h1>
-      <p>Créé le {{ project.startDate | date: 'dd MMMM yyyy' }}  - {{ stepList().length }} tâches</p>
+      <h2>{{ project.label | titlecase}}</h2>
+      <p>Créé le {{ project.startDate | date: 'dd MMMM yyyy' }}  - {{ project.stepList?.length }} tâches</p>
     </div>
-    <div >
-      <div>Description : </div>
-      <div>{{ project.description }}</div>
-    </div>
+    @if(project.description ){
+      <div >
+        <div>Description : </div>
+        <div>{{ project.description }}</div>
+      </div>
+    }
   </div>
 
    <div class="session">
     <div class="card">
       <div class="card-header">
         <h2>Tâches</h2>
-        <button (click)="addStep()"><mat-icon>add</mat-icon></button>
+        <app-button icon="add" (clicked)="addStep()"></app-button>
       </div>
 
       <div class="card-body">
         <ul >
-          @for (step of stepList(); track step.id){
-            <div class="list-group">
-              <li>{{step.label}} -  {{step.type.label }} - {{step.status}} -- {{ step.duration }}min </li>
-              <div>
-                <button (click)="updateStep$(project.id, step)"><mat-icon>edit</mat-icon></button>
-                <button (click)="deleteStep$(project.id, step.id)"><mat-icon>delete</mat-icon></button>
+          @for (step of project.stepList; track step.id){
+
+              <li class="list-group">
+                {{step.label}}
+
+              <div class="d-flex">
+                <app-chips [label]="step.status" [color]="statusColors[step.status]"></app-chips>
+                <app-button class="ml-16 "  icon="edit" (clicked)="updateStep$(project.id, step)"></app-button>
+                <app-button class="ml-16"  icon="delete" (clicked)="deleteStep$(project.id, step.id)"></app-button>
               </div>
-            </div>
+              </li>
           }
         </ul>
       </div>
     </div>
   </div>
 }
+</div>

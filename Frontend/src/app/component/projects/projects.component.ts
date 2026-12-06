@@ -91,23 +91,13 @@ export class ProjectsComponent {
     }
   }
 
-  getAllProjects = signal<IButton>(
-    {
-      label: '',
-      icon: 'refresh',
-      action: () => this.projectService.getAllProjects$().subscribe(),
-      isDisabled: false
-    }
-  )
+  getAllProjects() {
+    this.projectService.getAllProjects$().subscribe()
+  }
 
-  addProject= signal<IButton>(
-    {
-      label: 'Add project',
-      icon: 'add',
-      action: () => this.projectDialogService.openCreate().subscribe(),
-      isDisabled: false
+  addProject() {
+     this.projectDialogService.openCreate().subscribe()
     }
-  )
 
   private searchFormValue(): SearchParametersForm {
     return {

@@ -3,7 +3,6 @@ import {ActivatedRoute} from '@angular/router';
 import {DatePipe, TitleCasePipe} from '@angular/common';
 import {ProjectService} from '../../../core/services/project.service';
 import {IProject} from '../../../core/models/project.model';
-import {MatIcon} from '@angular/material/icon';
 import {MatDialog} from '@angular/material/dialog';
 import {StepService} from '../../../core/services/step.service';
 import {ChipsComponent} from '../../../ui/components/chips/chips.component';
@@ -11,14 +10,15 @@ import {STATUS_COLOR_MAP} from '../../../core/models/status.model';
 import {IStep} from '../../../core/models/step.model';
 import {ProjectDialogService} from '../../../core/services/project-dialog.service';
 import {StepFormComponent} from './step-form/step-form.component';
+import {ButtonComponent} from '../../../ui/components/button/button.component';
 
 @Component({
   selector: 'app-project-detail',
   imports: [
     TitleCasePipe,
     DatePipe,
-    MatIcon,
-    ChipsComponent
+    ChipsComponent,
+    ButtonComponent
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.scss',
@@ -33,9 +33,7 @@ export class ProjectDetailComponent {
   private readonly id :string = this.route.snapshot.params["id"];
 
   protected readonly statusColors = STATUS_COLOR_MAP;
-  protected readonly projectTypes = this.stepService.projectTypes;
   protected readonly project : Signal<IProject | null> = this.projectService.project;
-  protected readonly stepList = this.stepService.steps;
 
   constructor() {
     this.loadProject();

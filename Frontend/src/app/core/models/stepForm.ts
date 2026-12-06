@@ -1,5 +1,5 @@
 import {StatusKey} from './status.model';
-import {IProjectType} from './projectType.model';
+import {IStep} from './step.model';
 
 export interface StepForm {
   id?: string;
@@ -11,3 +11,7 @@ export interface StepForm {
   typeId: number | null;
   projectId: number;
 }
+
+export type StepDialogData =
+  | { mode: 'create' }
+  | { mode: 'edit'; step: IStep };

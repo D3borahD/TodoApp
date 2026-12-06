@@ -27,13 +27,13 @@
           <mat-label>Label</mat-label>
           <input matInput [formField]="selectProjectTypeFormField.label">
         </mat-form-field>
-        <button class="form" [disabled]="!selectProjectTypeFormField().valid" type="submit">Search</button>
+        <button class="form" [disabled]="!selectProjectTypeFormField().valid" type="submit"><mat-icon>search</mat-icon></button>
       </form>
-      <app-button class="ml-16" [button]="getAllProjects()" />
+      <app-button class="ml-16" icon="refresh" (clicked)="getAllProjects()" />
     </div>
 
 
-      <app-button [button]="addProject()" />
+      <app-button icon="add" (clicked)="addProject()" />
     </div>
   </div>
 

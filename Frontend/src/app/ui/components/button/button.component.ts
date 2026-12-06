@@ -1,4 +1,4 @@
-import {Component, input, ChangeDetectionStrategy} from '@angular/core';
+import {Component, input, ChangeDetectionStrategy, output} from '@angular/core';
 import {UpperCasePipe} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
 import {IButton} from './button.interface';
@@ -14,9 +14,13 @@ import {IButton} from './button.interface';
   styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
-  button = input.required<IButton>()
+  readonly label = input<string>('');
+  readonly icon = input<string>();
+  readonly disabled = input<boolean>(false);
+
+  readonly clicked = output<void>();
 
   protected onClick(): void {
-    this.button().action();
+    this.clicked.emit();
   }
 }
