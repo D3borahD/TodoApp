@@ -16,12 +16,6 @@ public class StepService(
     public async Task<StepResponseDto?> CreateAsync(StepRequestDto stepResquestDto)
     {
         logger.LogInformation("Creating new Step");
-        var type = await projectTypeRepository.GetByIdAsync(stepResquestDto.TypeId);
-        if (type is null)
-        {
-            logger.LogWarning("Type {TypeId} not found, step not created", stepResquestDto.TypeId);
-            return null;
-        }
         
         var newStepDao = new StepDao()
         {
@@ -32,7 +26,6 @@ public class StepService(
             Rank = stepResquestDto.Rank,
             ProjectId = stepResquestDto.ProjectId,
             StartDate = stepResquestDto.StartDate,
- 
             Status = stepResquestDto.Status,
         };
         
@@ -52,10 +45,10 @@ public class StepService(
         };
     }
 
-    public async Task<StepResponseDto?> UpdateAsync(StepResponseDto stepResponseDto)
+    public async Task<StepResponseDto?> UpdateAsync(StepResponseDto stepResponseDto, int id)
     {
-        logger.LogInformation("update Step {id}", stepResponseDto.Id);
-        var stepDao =  await stepRepository.GetByIdAsync(stepResponseDto.Id);
+        logger.LogInformation("update Step {id}", id);
+        var stepDao =  await stepRepository.GetByIdAsync(id);
         
         if (stepDao == null)
         {
@@ -69,17 +62,23 @@ public class StepService(
         stepDao.StartDate = stepResponseDto.StartDate;
         stepDao.EndDate = stepResponseDto.EndDate;
         stepDao.Rank = stepResponseDto.Rank;
- 
         stepDao.Status = stepResponseDto.Status;
         
        await stepRepository.UpdateAsync(stepDao);
+       
+       return new StepResponseDto()
+       {
+           Id = stepDao.Id,
+           Label = stepDao.Label,
+           Description = stepDao.Description,
+           Duration = stepDao.Duration,
+           EndDate = stepDao.EndDate,
+           StartDate = stepDao.StartDate,
+           Rank = stepDao.Rank,
+           Status = stepDao.Status,
+       };
         
-       // var type = await projectTypeRepository.GetByIdAsync(stepResponseDto.Type.Id);
-
-        return null;
-
-
-    }
+ }
 
     public async Task<bool> DeleteAsync(int id)
     {

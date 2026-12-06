@@ -53,17 +53,7 @@ export class StepFormComponent {
   status: Signal<StatusKey[]> = toSignal(this.referentialService.getStatus$(), { initialValue: [] });
   types: Signal<IProjectType[]> = toSignal(this.projectTypeService.getAllTypes$(), { initialValue: [] });
 
-  constructor() {
-    effect(() => {
-      const firstType = this.types()[0];
-      if (!this.isEditMode && firstType && !this.stepModel().typeId) {
-        this.stepModel.update(value => ({
-          ...value,
-          typeId: firstType.id,
-        }));
-      }
-    });
-  }
+
 
   protected readonly stepModelForm = form(
     this.stepModel,
@@ -91,12 +81,12 @@ export class StepFormComponent {
 
   private createEmptyFormValue(): StepForm {
     return {
+
       label: '',
       description: '',
       startDate: new Date(),
       endDate: new Date(),
       status: 'NotStarted',
-      typeId: null,
       projectId: this.data.projectId,
     };
   }
@@ -109,7 +99,6 @@ export class StepFormComponent {
       startDate: step.startDate,
       endDate: step.endDate,
       status: step.status,
-      typeId: step.type.id,
       projectId: step.projectId,
     };
   }

@@ -8,7 +8,6 @@ export interface StepForm {
   startDate: Date;
   endDate: Date;
   status: StatusKey;
-  typeId: number | null;
   projectId: number;
 }
 

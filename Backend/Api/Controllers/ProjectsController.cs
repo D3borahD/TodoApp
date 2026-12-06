@@ -72,11 +72,11 @@ public class ProjectsController(
     
     
     [HttpPut("{id:int}/steps/{stepId:int}")]
-    public async Task<ActionResult> UpdateStepAsync(int id, [FromBody] StepResponseDto? stepDto)
+    public async Task<ActionResult> UpdateStepAsync(int projectId, int stepId, [FromBody] StepResponseDto? stepDto)
     {
         if (stepDto is null) return BadRequest("The product is null");
         
-        var updatedStep = await stepService.UpdateAsync(stepDto);
+        var updatedStep = await stepService.UpdateAsync(stepDto, stepId);
         return updatedStep is null ? NotFound("Module could not be updated") : Ok(updatedStep);
     }
     
