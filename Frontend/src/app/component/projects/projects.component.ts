@@ -85,8 +85,8 @@ export class ProjectsComponent {
 
   public stepListProjectCount(p: IProject) {
     return{
-      total: p.stepList?.length,
-      actives: p.stepList?.filter(s => s.status === 'InProgress').length
+      total: p.stepCount,
+      actives: p.activeStepsCount
     }
   }
 

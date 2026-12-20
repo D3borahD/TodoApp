@@ -124,7 +124,6 @@ export class ProjectFormComponent {
     return {
       label: project.label,
       description: project.description,
-      stepList: project.stepList,
       startDate: project.startDate,
       endDate: project.endDate,
       status: project.status,

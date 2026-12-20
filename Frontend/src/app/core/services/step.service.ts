@@ -21,20 +21,13 @@ export class StepService {
   public readonly steps : Signal<IStep[]> = this.stepsSignal.asReadonly()
   public readonly step : Signal<IStep | null> = this.stepSignal.asReadonly()
 
-  public readonly projectTypes: Signal<IProjectType[]> = computed(() => {
-    const typesById = new Map(
-      this.stepsSignal()
-        .filter(step => step.type)
-        .map(step => [step.type.id, step.type] as const)
-    );
-    return [...typesById.values()];
-  });
-
   public addStep$(step: StepForm): Observable<IStep> {
     return this.http.post<IStep>(`${this.baseUrl}/${step.projectId}/steps`, step).pipe(
       tap(createdStep =>
-        this.stepsSignal.update(currentSteps => [createdStep, ...currentSteps ]),
-      )
+      {
+        this.stepsSignal.update(currentSteps => [createdStep, ...currentSteps ]);
+
+      })
     );
   }
 
@@ -52,11 +45,15 @@ export class StepService {
 
   public updateStep$(projectId: number, step: StepForm): Observable<IStep> {
        return this.http.put<IStep>(`${this.baseUrl}/${projectId}/steps/${step.id}`, step).pipe(
-      tap(updatedStep =>
+      tap(updatedStep => {
         this.stepsSignal.update(currentSteps =>
           currentSteps.map(current => (current.id === updatedStep.id ? updatedStep : current))
-        )
-      )
-    );
+        );
+        console.log('this : ', updatedStep)
+        this.stepSignal.update(current =>
+          current?.id === updatedStep.id ? updatedStep : current
+        );
+      })
+       );
   }
 }

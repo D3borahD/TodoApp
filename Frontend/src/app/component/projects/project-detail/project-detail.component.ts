@@ -34,6 +34,7 @@ export class ProjectDetailComponent {
 
   protected readonly statusColors = STATUS_COLOR_MAP;
   protected readonly project : Signal<IProject | null> = this.projectService.project;
+  protected readonly steps = this.stepService.steps;
 
   constructor() {
     this.loadProject();
@@ -74,4 +75,6 @@ export class ProjectDetailComponent {
     this.projectService.getProjectById$(this.id).subscribe();
     this.stepService.getStepsByProjectId(this.id).subscribe();
   }
+
+
 }

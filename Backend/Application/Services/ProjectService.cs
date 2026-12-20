@@ -1,6 +1,7 @@
 using Application.DTO;
 using Application.Interfaces;
 using Domain.Entities;
+using Domain.Enums;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Services;
@@ -28,7 +29,8 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
                 StartDate = p.StartDate,
                 EndDate = p.EndDate,
                 Status = p.Status,
-                StepList = p.StepList.Select(ProjectMappingExtension.MapToStepDto).ToList(),
+                StepCount = p.StepList.Count,
+                ActiveStepsCount = p.StepList.Count(step => step.Status == Status.InProgress),
                 ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(p.ProjectType)
             })
             .ToList();
@@ -61,7 +63,8 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             StartDate = projectsDao.StartDate,
             Description = projectsDao.Description,
             ProjectType =  ProjectTypeMappingExtension.MapToProjectTypesDto(projectsDao.ProjectType),
-            StepList = stepList.Select(ProjectMappingExtension.MapToStepDto).ToList(),
+            StepCount =  stepList.Count,
+            ActiveStepsCount = stepList.Count(step => step.Status == Status.InProgress),
         };
     }
 
@@ -131,7 +134,8 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             EndDate = updatedProject.EndDate,
             Description = updatedProject.Description,
             ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(updatedProject.ProjectType),
-            StepList = updatedProject.StepList.Select(ProjectMappingExtension.MapToStepDto).OrderByDescending(step => step.StartDate).ToList(),
+            StepCount =  updatedProject.StepList.Count,
+            ActiveStepsCount = updatedProject.StepList.Count(step => step.Status == Status.InProgress),
         };
     }
 

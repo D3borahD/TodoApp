@@ -17,7 +17,7 @@
 
     <div class="content">
       <h2>{{ project.label | titlecase}}</h2>
-      <p>Créé le {{ project.startDate | date: 'dd MMMM yyyy' }}  - {{ project.stepList?.length }} tâches</p>
+      <p>Créé le {{ project.startDate | date: 'dd MMMM yyyy' }}  - {{ project.stepCount }} tâches</p>
     </div>
     @if(project.description ){
       <div >
@@ -36,7 +36,7 @@
 
       <div class="card-body">
         <ul >
-          @for (step of project.stepList; track step.id){
+          @for (step of steps(); track step.id){
 
               <li class="list-group">
                 {{step.label}}

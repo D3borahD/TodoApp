@@ -9,7 +9,8 @@ public class ProjectResponseDto
     public string? Description { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime? EndDate { get; set; }
-    public List<StepResponseDto> StepList { get; set; } = new List<StepResponseDto>();
+    public int StepCount { get; set; }
+    public int ActiveStepsCount { get; set; }
     public required Status Status  { get; set; } 
     
     public required ProjectTypeDto ProjectType { get; set; } = new ProjectTypeDto(){Label = ""};
