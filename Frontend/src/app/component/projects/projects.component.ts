@@ -25,7 +25,6 @@ import {ProjectService} from '../../core/services/project.service';
 import {ReferentialService} from '../../core/services/referential.service';
 import {RouterLink} from '@angular/router';
 import {ButtonComponent} from '../../ui/components/button/button.component';
-import {IButton} from '../../ui/components/button/button.interface';
 import {ProjectDialogService} from '../../core/services/project-dialog.service';
 
 import {MatSelect} from '@angular/material/select';
@@ -104,7 +103,7 @@ export class ProjectsComponent {
       label: '',
       startDate: null,
       endDate: null,
-      status: 'All',
+      status: null,
       projectTypeId: null,
       pageSize: null,
       pageNumber: null
