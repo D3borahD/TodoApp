@@ -131,7 +131,7 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             EndDate = updatedProject.EndDate,
             Description = updatedProject.Description,
             ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(updatedProject.ProjectType),
-            StepList = updatedProject.StepList.Select(ProjectMappingExtension.MapToStepDto).ToList()
+            StepList = updatedProject.StepList.Select(ProjectMappingExtension.MapToStepDto).OrderByDescending(step => step.StartDate).ToList(),
         };
     }
 
