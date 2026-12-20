@@ -30,7 +30,6 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
                 Status = p.Status,
                 StepList = p.StepList.Select(ProjectMappingExtension.MapToStepDto).ToList(),
                 ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(p.ProjectType)
-                       
             })
             .ToList();
         
@@ -115,6 +114,11 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
         }
         
         projectDao.Label = projectDto.Label.ToLowerInvariant();
+        projectDao.Description = projectDto.Description;
+        projectDao.ProjectTypeId = projectDto.ProjectTypeId;
+        projectDao.Status = projectDto.Status;
+        projectDao.StartDate = projectDto.StartDate;
+        projectDao.EndDate = projectDto.EndDate;
         
         var updatedProject = await baseRepository.UpdateAsync(projectDao);
         
@@ -126,7 +130,8 @@ public class ProjectService(ILogger<ProjectService> logger, IBaseRepository<Proj
             Status = updatedProject.Status,
             EndDate = updatedProject.EndDate,
             Description = updatedProject.Description,
-            ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(updatedProject.ProjectType)
+            ProjectType = ProjectTypeMappingExtension.MapToProjectTypesDto(updatedProject.ProjectType),
+            StepList = updatedProject.StepList.Select(ProjectMappingExtension.MapToStepDto).ToList()
         };
     }
 
