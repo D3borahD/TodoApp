@@ -107,8 +107,9 @@ mat-form-field {
 }
 
 
+// warning :Pseudo-classe ou pseudo-élément « ::ng-deep .mat-calendar-body-selected » inconnu.  Jeu de règles ignoré suite à un mauvais sélecteur.
 ::ng-deep .mat-calendar-body-selected {
-  background: colors.$purple-gradient;
+  //background: colors.$purple-gradient;
 }
 
 mat-card {

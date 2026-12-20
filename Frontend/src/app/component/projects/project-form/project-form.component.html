@@ -36,7 +36,6 @@
         }
       </div>
 
-
       <p>Status</p>
       <mat-form-field class="custom-field" appearance="outline">
         <mat-select class="white" [formField]="projectModelForm.status">
@@ -54,7 +53,9 @@
       </mat-form-field>
     </div>
 
-    <button class="form" [disabled]="!projectModelForm().valid" type="submit">CREATE</button>
-
+    <button class="form" [disabled]="!projectModelForm().valid" type="submit">
+      @if (this.dataMode == 'edit') { UPDATE }
+      @else { CREATE }
+    </button>
   </form>
 </div>
