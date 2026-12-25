@@ -11,8 +11,6 @@ public class StepService(
     IBaseRepository<ProjectTypeDao> projectTypeRepository) 
     : IStepService
 {
-    
-
     public async Task<StepResponseDto?> CreateAsync(StepRequestDto stepResquestDto)
     {
         logger.LogInformation("Creating new Step");
@@ -30,7 +28,6 @@ public class StepService(
         };
         
         var createdStep = await stepRepository.CreateAsync(newStepDao);
- 
         
         return new StepResponseDto()
         {
@@ -77,7 +74,6 @@ public class StepService(
            Rank = stepDao.Rank,
            Status = stepDao.Status,
        };
-        
  }
 
     public async Task<bool> DeleteAsync(int id)
@@ -114,6 +110,4 @@ public class StepService(
         
         return stepDtos;
     }
-    
-   
 }

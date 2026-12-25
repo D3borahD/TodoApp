@@ -143,3 +143,53 @@ ul{
 li{
   list-style: none;
 }
+
+
+
+
+.table-col-action{
+  width: 5%;
+}
+
+.table-col-status{
+  width: 15%;
+}
+
+.mat-mdc-header-row,
+.mat-mdc-row,
+td.txt-al-end,
+tr
+{
+  color: colors.$surface-light!important;
+}
+
+table{
+  width: 100%;
+  margin-top: 16px;
+}
+
+.mat-mdc-header-cell{
+  border-bottom-color: white!important;
+}
+
+td.txt-al-center{
+  text-align: center;
+}
+
+td{
+  height: 52px!important;
+}
+
+tr{
+  background-color: colors.$dark-medium!important;
+}
+
+.al-center{
+  align-items: center;
+  justify-content: center;
+}
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  padding: 0!important;
+}

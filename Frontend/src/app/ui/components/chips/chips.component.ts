@@ -10,7 +10,7 @@ import {ChipColor} from './chipColor';
 })
 export class ChipsComponent {
   label = input.required<string>();
-  color = input<ChipColor>('gray');
+  color = input<string>('gray');
   isButton = input<boolean>(false)
   protected colorClass = computed(() => `chip--${this.color()}`);
 }

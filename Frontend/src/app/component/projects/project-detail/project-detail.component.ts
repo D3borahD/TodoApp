@@ -6,11 +6,12 @@ import {IProject} from '../../../core/models/project.model';
 import {MatDialog} from '@angular/material/dialog';
 import {StepService} from '../../../core/services/step.service';
 import {ChipsComponent} from '../../../ui/components/chips/chips.component';
-import {STATUS_COLOR_MAP} from '../../../core/models/status.model';
+import {STATUS_COLOR_MAP, StatusKey} from '../../../core/models/status.model';
 import {IStep} from '../../../core/models/step.model';
 import {ProjectDialogService} from '../../../core/services/project-dialog.service';
 import {StepFormComponent} from './step-form/step-form.component';
 import {ButtonComponent} from '../../../ui/components/button/button.component';
+import {MatCell, MatColumnDef, MatHeaderCell, MatRow, MatTable, MatTableModule} from '@angular/material/table';
 
 @Component({
   selector: 'app-project-detail',
@@ -18,7 +19,13 @@ import {ButtonComponent} from '../../../ui/components/button/button.component';
     TitleCasePipe,
     DatePipe,
     ChipsComponent,
-    ButtonComponent
+    ButtonComponent,
+    MatTable,
+    MatColumnDef,
+    MatCell,
+    MatRow,
+    MatHeaderCell,
+    MatTableModule
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.scss',
@@ -35,6 +42,7 @@ export class ProjectDetailComponent {
   protected readonly statusColors = STATUS_COLOR_MAP;
   protected readonly project : Signal<IProject | null> = this.projectService.project;
   protected readonly steps = this.stepService.steps;
+  displayedColumns: string[] = [ 'label', 'status', 'action'];
 
   constructor() {
     this.loadProject();
@@ -49,6 +57,10 @@ export class ProjectDetailComponent {
           projectId: this.project()?.id
         }
       })
+  }
+
+  protected getStatusColor(status: StatusKey): string {
+     return this.statusColors[status];
   }
 
   protected updateStep$(projectId: number, step: IStep) {
@@ -75,6 +87,4 @@ export class ProjectDetailComponent {
     this.projectService.getProjectById$(this.id).subscribe();
     this.stepService.getStepsByProjectId(this.id).subscribe();
   }
-
-
 }
