@@ -98,11 +98,20 @@ public class StepService(
     {
         logger.LogInformation("Getting steps for project {ProjectId}", projectId);
 
-        var steps = await stepRepository.GetStepByProjectAsync(projectId);
-        var stepDtos = new List<StepResponseDto>();
-
-     
-
+        var stepsDao = await stepRepository.GetStepByProjectAsync(projectId);
+        var stepDtos = stepsDao.Select(s => new StepResponseDto()
+        {
+            Id = s.Id,
+            Label = s.Label,
+            Description = s.Description,
+            Duration = s.Duration,
+            EndDate = s.EndDate,
+            StartDate = s.StartDate,
+            Rank = s.Rank,
+            Status = s.Status,
+        })
+            .ToList();
+        
         return stepDtos;
     }
     
