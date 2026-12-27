@@ -1,7 +1,8 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using Application.DTO;
 using Application.Interfaces;
 using Application.Services;
-using Domain.DTO;
 using Domain.Entities;
 using Infrastructure.Data;
 using Infrastructure.Repository;
@@ -29,6 +30,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    // permet de convertir les enums en string
+    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
 
 builder.Services.AddEndpointsApiExplorer();
@@ -38,22 +41,19 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
 // Injection des dépendances : Repository
-builder.Services.AddScoped<IBaseRepository<TeamDao>, TeamRepository>();
-builder.Services.AddScoped<IBaseRepository<ProductDao>, ProductRepository>();
-builder.Services.AddScoped<IBaseRepository<ModuleDao>, ModuleRepository>();
-builder.Services.AddScoped<IBaseRepository<ActivityDao>, ActivityRepository>();
-builder.Services.AddScoped<ITimeEntryRepository, TimeEntryRepository>();
-builder.Services.AddScoped<IModuleRepository, ModuleRepository>();
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IBaseRepository<ProjectDao>, ProjectRepository>();
+builder.Services.AddScoped<IBaseRepository<ProjectTypeDao>, ProjectTypeRepository>();
+builder.Services.AddScoped<IBaseRepository<StepDao>, StepRepository>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<IStepRepository, StepRepository>(); 
 
 // Injection des dépendances : Service
-builder.Services.AddScoped<IBaseService<TeamDto>, TeamService>();
-builder.Services.AddScoped<IBaseService<ProductDto>, ProductService>();
-builder.Services.AddScoped<IBaseService<ModuleDto>, ModuleService>();
-builder.Services.AddScoped<IBaseService<ActivityDto>, ActivityService>();
-builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<ITimeEntryService, TimeEntryService>();
-builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<IBaseService<ProjectTypeDto>, ProjectTypeService>();
+
+builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<IReferentialService, ReferentialService>();
+builder.Services.AddScoped<IProjectTypeService, ProjectTypeService>();
+builder.Services.AddScoped<IStepService, StepService>();
 
 builder.Logging.AddConsole();
 

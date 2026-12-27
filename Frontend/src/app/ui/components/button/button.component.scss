@@ -1,0 +1,19 @@
+@use "colors" as colors;
+
+button {
+  background: colors.$purple-gradient;
+  color: colors.$text-light;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 4px 12px 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  height: 40px;
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}

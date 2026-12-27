@@ -1,39 +1,18 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
-import {Observable,} from 'rxjs';
-
-import {TeamService} from './core/services/team.service';
-import {ITeam} from './core/models/team.model';
-
-import {ReactiveFormsModule} from '@angular/forms';
+import {TitleCasePipe} from '@angular/common';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
+    selector: 'app-root',
   imports: [
     RouterOutlet,
-    RouterLink,
-    ReactiveFormsModule,
+    TitleCasePipe,
+    RouterLink
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss',
 })
 export class AppComponent {
-
-  public teamList$!: Observable<ITeam[]>;
-  public active = false;
-  public selectedTeam: string = 'Equipe';
-
-  constructor(private readonly teamService: TeamService) {}
-
-  ngOnInit(): void {
-    this.teamList$ = this.teamService.getTeams$();
-  }
-
-  selectTeam(teamName: string): void {
-    this.selectedTeam = teamName;
-  }
-
-
+  protected readonly title =  signal('kairos');
 }

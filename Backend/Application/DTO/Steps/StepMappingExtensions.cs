@@ -1,0 +1,23 @@
+
+
+using Domain.Entities;
+
+namespace Application.DTO;
+
+public static class StepMappingExtensions
+{
+    public static StepResponseDto MapToDto(StepDao step)
+    {
+        return new StepResponseDto
+        {
+            Id = step.Id,
+            Label = step.Label,
+            Description = step.Description,
+            Duration = step.Duration,
+            StartDate = step.StartDate,
+            EndDate = step.EndDate,
+            Rank = step.Rank,
+            Status = step.Status
+        };
+    }
+}

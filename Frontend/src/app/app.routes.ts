@@ -1,8 +1,11 @@
 import { Routes } from '@angular/router';
-import {EntryTimesComponent} from './component/entry-times/entry-times.component';
+import {ProjectsComponent} from './component/projects/projects.component';
+import {ProjectDetailComponent} from './component/projects/project-detail/project-detail.component';
 
 export const routes: Routes = [
-  {path: '', component: EntryTimesComponent},
-  {path: 'entryTimes', component: EntryTimesComponent}
+  {path: '', component: ProjectsComponent},
+  {path: 'projects', component: ProjectsComponent},
+
+  {path: 'projectDetail/:id', component: ProjectDetailComponent}
 ];
 

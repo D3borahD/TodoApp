@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="container-header">
+    <h2>Mes projets</h2>
+    <p>{{projectList().length }} projets </p>
+    <div class="container-header-search d-flex">
+    <div class="d-flex">
+      <form class="d-flex" [formRoot]="selectProjectTypeFormField">
+        <mat-form-field class="custom-field" appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select class="white" [formField]="selectProjectTypeFormField.status">
+            <mat-option [value]="null">all</mat-option>
+            @for (s of status(); track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="custom-field" appearance="outline">
+          <mat-label>Types</mat-label>
+          <mat-select class="white" [formField]="selectProjectTypeFormField.projectTypeId">
+            <mat-option [value]="null">all</mat-option>
+            @for (s of projectType(); track s) {
+              <mat-option [value]="s.id">{{ s.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="custom-field bm" appearance="outline">
+          <mat-label>Label</mat-label>
+          <input matInput [formField]="selectProjectTypeFormField.label">
+        </mat-form-field>
+        <button class="form" [disabled]="!selectProjectTypeFormField().valid" type="submit"><mat-icon>search</mat-icon></button>
+      </form>
+      <app-button class="ml-16" icon="refresh" (clicked)="getAllProjects()" />
+    </div>
+
+
+      <app-button icon="add" (clicked)="addProject()" />
+    </div>
+  </div>
+
+
+
+  <div class="container-body">
+    @for (project of projectList() ; track project.id) {
+      <mat-card class="card" appearance="outlined">
+        <mat-card-header class="card-header">
+          <!--project type-->
+          <mat-card-title>
+            <app-chips [label]="project.projectType.label" ></app-chips>
+          </mat-card-title>
+          <mat-card-subtitle>{{ project.label | titlecase}}</mat-card-subtitle>
+          <a [routerLink]="['/projectDetail', project.id]"><mat-icon>more_vert</mat-icon></a>
+
+        </mat-card-header>
+        <mat-card-content>
+          <!--add content-->
+          <p>{{ stepListProjectCount(project).total}} tâches - {{ stepListProjectCount(project).actives }} actives </p>
+        </mat-card-content>
+        <mat-card-footer class="card-footer">
+          <app-chips [label]="project.status" [color]="statusColors[project.status]"></app-chips>
+        </mat-card-footer>
+      </mat-card>
+    }
+    @empty {
+      <p>Il n'y a pas encore de projet ici</p>
+    }
+  </div>
+</div>

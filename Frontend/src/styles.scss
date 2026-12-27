@@ -1,9 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
-$black : #181923;
-$secondary-black : #25263B;
-$blue : #3B68FA;
-$white : azure;
-$grey: #8A8A8A;
+@use 'mat-form-field';
+@use "colors" as colors;
+
+
+:root {
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Cormorant Garamond", serif;
+}
 
 *,
 ::after,
@@ -20,41 +23,173 @@ body {
 }
 
 body {
-  background-color: $black ;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: colors.$dark-background;
+  font-family: var(--font-body), sans-serif;
+  color: colors.$surface;
 }
 
-h1,
-p {
-  color: $white;
+h1, h2{
+  font-family: var(--font-body), sans-serif;
 }
 
 h1{
   font-size: 1em;
-}
-h2 {
-  margin-left: 1em;
 }
 
 input {
   all: unset;
   flex-grow: 1;
   padding: 10px 20px;
-  background-color: $secondary-black ;
+  background-color: colors.$dark-medium;
+  border-radius: 15px;
 }
 
-button{
-  border: none;
-  margin: 5px;
-  padding: 5px;
-  background-color: deeppink;
-  color: white;
+.d-flex {
+  display: flex;
+  align-items: center;
+}
+
+.mr-5 {
+  margin-right: 5px;
+}
+
+
+
+button.primary-button {
+  border: solid 1px colors.$border;
+  margin: 10px;
+  padding: 10px;
+  background: colors.$surface-light;
+  color: colors.$text-dark;
   width: 100px;
   cursor: pointer;
-  border-radius: 40px;
+  border-radius: 8px;
   &:disabled{
-    background-color: gray;
+    background: colors.$purple-gradient;
     opacity: 0.5;
   }
 }
 
+button.icon-button {
+  border: solid 1px colors.$border;
+  background: colors.$surface-light;
+  color: colors.$text-dark;
+  width: 50px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+
+// FORM
+.error {
+  color: colors.$error;
+}
+.error-container{
+  min-height: 1.5rem;
+}
+
+
+button.form{
+  background: colors.$purple-gradient;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 12px;
+  height: 40px;
+  text-align: center;
+  font-weight: bold;
+}
+
+mat-form-field {
+  --mat-datepicker-toggle-icon-color: colors.$surface-light;
+}
+
+
+// warning :Pseudo-classe ou pseudo-élément « ::ng-deep .mat-calendar-body-selected » inconnu.  Jeu de règles ignoré suite à un mauvais sélecteur.
+::ng-deep .mat-calendar-body-selected {
+  //background: colors.$purple-gradient;
+}
+
+mat-card {
+  background-color: colors.$dark-medium !important;
+  color: colors.$text-light;
+  border-radius: 12px;
+}
+
+.card {
+  background-color: colors.$dark-medium;
+  color: colors.$text-light;
+}
+
+
+.chip-list {
+  margin-right: 8px;
+}
+
+.ml-16{
+  margin-left: 16px;
+}
+
+.mat-mdc-select-arrow svg {
+  color: colors.$text-light !important;
+}
+
+ul{
+  padding: 0;
+}
+
+li{
+  list-style: none;
+}
+
+
+
+
+.table-col-action{
+  width: 5%;
+}
+
+.table-col-status{
+  width: 15%;
+}
+
+.mat-mdc-header-row,
+.mat-mdc-row,
+td.txt-al-end,
+tr
+{
+  color: colors.$surface-light!important;
+}
+
+table{
+  width: 100%;
+  margin-top: 16px;
+}
+
+.mat-mdc-header-cell{
+  border-bottom-color: white!important;
+}
+
+td.txt-al-center{
+  text-align: center;
+}
+
+td{
+  height: 52px!important;
+}
+
+tr{
+  background-color: colors.$dark-medium!important;
+}
+
+.al-center{
+  align-items: center;
+  justify-content: center;
+}
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  padding: 0!important;
+}
